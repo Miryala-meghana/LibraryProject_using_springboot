@@ -11,14 +11,14 @@ public class UserService {
     public UserService(LibUserRepo libUserRepo) {
         this.libUserRepo = libUserRepo;
     }
-    public LibUser register(String username,String password)
+    public LibUser register(String userName,String passWord)
     {
-        if(libUserRepo.findUserByName(username) != null)
+        if(libUserRepo.findUserByName(userName) != null)
             return null;
 
         LibUser libUser=new LibUser();
-        libUser.setUserName(username);
-        libUser.setPassWord(password);
+        libUser.setUserName(userName);
+        libUser.setPassWord(passWord);
         libUserRepo.save(libUser);
         return libUser;
 

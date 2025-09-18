@@ -30,17 +30,16 @@ public class UserController {
             return ResponseEntity.badRequest().body("enter correct credentials");
     }
 
-    @PostMapping("/register")
+    @PostMapping("/register")   //http://localhost:8084/register
     public ResponseEntity<String> register(@RequestBody RegisterRequest registerRequest)
     {
-        LibUser libUser=new LibUser();
-        libUser=userService.register(registerRequest.getUserName(),registerRequest.getPassWord());
+        LibUser libUser=userService.register(registerRequest.getUserName(),registerRequest.getPassWord());
 
         if(libUser==null)
+        {
             return ResponseEntity.badRequest().body("user credentials already exists");
+        }
         return  ResponseEntity.ok("Registered successfully");
-
-
 
     }
 

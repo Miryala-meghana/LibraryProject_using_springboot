@@ -5,12 +5,14 @@ import lombok.Data;
 
 @Entity
 @Data
-@Table(name="Library_users")
+@Table(name="library_user")
 public class LibUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    @Column(name="Username")
     private String userName;
+    @Column(name="password")
     private String passWord;
 
 }
